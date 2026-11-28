@@ -1,0 +1,7 @@
+branch_id,branch_name,city,region,branch_type,monthly_capacity
+1,Cairo Central Hub,Cairo,Greater Cairo,Main Hub,2500
+2,Alexandria Hub,Alexandria,Delta & Coast,Main Hub,2000
+3,Giza Branch,Giza,Greater Cairo,Local Branch,1500
+4,Mansoura Branch,Mansoura,Delta & Coast,Local Branch,1200
+5,Tanta Branch,Tanta,Delta & Coast,Local Branch,1000
+6,Assiut Branch,Assiut,Upper Egypt,Local Branch,1000

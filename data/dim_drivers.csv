@@ -1,0 +1,13 @@
+driver_id,driver_name,branch_id,hire_date,contract_type,vehicle_type
+101,Ahmed Hassan,1,2023-03-15,Full-Time,Van
+102,Mahmoud Tarek,1,2024-06-01,Full-Time,Motorcycle
+103,Karim Adel,2,2023-08-10,Full-Time,Van
+104,Youssef Nabil,2,2024-01-20,Full-Time,Van
+105,Omar Khaled,3,2023-05-12,Full-Time,Van
+106,Mostafa Samir,3,2024-09-01,Freelance,Motorcycle
+107,Tarek Ibrahim,4,2023-11-05,Full-Time,Van
+108,Hossam Fathy,4,2024-03-18,Full-Time,Motorcycle
+109,Sherif Gamal,5,2024-02-10,Full-Time,Motorcycle
+110,Wael Magdy,5,2024-07-15,Freelance,Motorcycle
+111,Eslam Ramadan,6,2023-09-22,Full-Time,Mini-Truck
+112,Ayman Sayed,6,2024-05-01,Full-Time,Motorcycle
