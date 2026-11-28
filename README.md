@@ -80,13 +80,18 @@ The project covers the full analytics lifecycle: generating realistic logistics 
 
 ## 🛠️ Technical Architecture & AI Workflow
 
-1. **Data Preparation (`SQL Server`):**
-   * Cleaned raw shipment records, standardized date formats, handled missing return reasons, and built analytical SQL Views (`vw_fact_shipments`, branch expenses, and dimension tables) to feed Power BI cleanly.
-2. **Data Modeling & DAX (`Power BI`):**
-   * Designed a Star Schema model with dedicated `_Measures` tables covering full P&L accounting (`Delivered Revenue`, `Direct Cost`, `Gross Profit`, `Branch Expenses`, `Net Profit`, `Cost per Order`) and operational KPIs (`OTD %`, `Return Rate %`, `Avg Lead Time`, `Avg Last-Mile Days`, `Avg Daily Orders`).
+1. **Data Profiling & Preparation (`SQL Server`):**
+   - Conducted thorough **data profiling** on the raw tables to systematically detect quality issues (duplicates, missing values, inconsistent date formats, and anomalies) before transformation.
+   - Cleaned raw shipment records, standardized date formats, handled missing return reasons,
+and built analytical SQL Views (`vw_fact_shipments`, branch expenses, and dimension tables) and Dimention Date to feed Power BI cleanly.
+
+2. **Data Connection, Modeling & DAX (`Power BI`):**
+   - Connected SQL Server to Power BI using **Import Mode** to leverage the in-memory VertiPaq engine for maximum query speed—the ideal architectural choice given the manageable dataset size and non-streaming nature of the data (making DirectQuery unnecessary).
+   - Designed a Star Schema model with dedicated `_Measures` tables covering full P&L accounting (`Delivered Revenue`, `Direct Cost`, `Gross Profit`, `Branch Expenses`, `Net Profit`, `Cost per Order`) and operational KPIs (`OTD %`, `Return Rate %`, `Avg Lead Time`, `Avg Last-Mile Days`, `Avg Daily Orders`).
+
 3. **AI-Assisted Custom UI (`Claude MCP + HTML/CSS`):**
-   * Connected **Claude** directly to the live Power BI Desktop model via **MCP (Model Context Protocol)** to query measures and inject two fully dynamic **HTML/CSS DAX Measures** (`HTML_Finance_Dashboard` & `HTML_Operations_Dashboard`).
-   * Rendered inside Power BI's **HTML Content Visual** on a pixel-perfect **1920×1080** canvas, styled with the company's Dark Navy/Teal/Green brand palette, complete with a dedicated left sidebar for live **Power BI Slicers** (`Branch`, `Month`, `Merchant`, `Driver`).
+   - Connected **Claude** directly to the live Power BI Desktop model via **MCP (Model Context Protocol)** to query measures and inject two fully dynamic **HTML/CSS DAX Measures** (`HTML_Finance_Dashboard` & `HTML_Operations_Dashboard`).
+   - Rendered inside Power BI's **HTML Content Visual** on a pixel-perfect **1920×1080** canvas, styled with the company's Dark Navy/Teal/Green brand palette, complete with a dedicated left sidebar for live **Power BI Slicers** (`Branch`, `Month`, `Merchant`, `Driver`).
 
 ---
 
@@ -94,12 +99,15 @@ The project covers the full analytics lifecycle: generating realistic logistics 
 
 ```text
 NileLine-Logistics-Analytics/
-├── assets/
-│   ├── finance_dashboard.png       # High-res Finance & P&L dashboard screenshot
-│   ├── operations_dashboard.png    # High-res Operations & Delivery dashboard screenshot
-│   └── data_model.png              # Power BI Star Schema screenshot
+├── data/
+│   ├── dim_branches.csv       
+│   ├── dim_driveres.csv    
+│   └── dim_merchants.csv
+|   └── fact_branch_expenses.csv
+|   └── fact_shipments.csv        
 ├── sql/
-│   └── data_cleaning_and_views.sql # SQL Server cleaning, transformations & views
+│   └── data_profiling_query.sql   # SQL Server Profiling, detect quality issues
+│   └── data_cleaning_query.sql    # SQL Server cleaning, transformations & views
 ├── powerbi/
 │   ├── NileLine_Logistics.pbix     # Complete Power BI report & data model
 │   └── dax_measures.dax            # Core Finance, Operations & HTML/CSS DAX measures
